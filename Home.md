@@ -1,14 +1,14 @@
 # Summary
 
-| Network Name | Value Accuracy (%) | Policy Accuracy (%) |
-| --- | ---: | ---: |
-| Baseline | 0.00% | 0.00% |
-| Embedding _(1)_ | 0.00% | 0.00% |
-| Embedding _(2)_ | 0.00% | 0.00% |
-| Embedding _(4)_ | 0.00% | 0.00% |
-| Embedding _(8)_ | 0.00% | 0.00% |
-| Embedding _(16)_ | 0.00% | 0.00% |
-| Embedding _(32)_ | 0.00% | 0.00% |
+| Network Name | Value Accuracy (%) | Value Loss | Policy Accuracy (%) | Policy Loss | L2 Loss |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 53.98% | 0.99 | 26.33% | 3.06 | 798.30 |
+| Embedding _(1)_ | 0.00% | 0.00 | 0.00% | 0.00 | 0.00 |
+| Embedding _(2)_ | 0.00% | 0.00 | 0.00% | 0.00 | 0.00 |
+| Embedding _(4)_ | 0.00% | 0.00 | 0.00% | 0.00 | 0.00 |
+| Embedding _(8)_ | 0.00% | 0.00 | 0.00% | 0.00 | 0.00 |
+| Embedding _(16)_ | 0.00% | 0.00 | 0.00% | 0.00 | 0.00 |
+| Embedding _(32)_ | 0.00% | 0.00 | 0.00% | 0.00 | 0.00 |
 
 ## Baseline
 
