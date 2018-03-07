@@ -10,6 +10,8 @@
 | Embedding _(16)_ | 0.00% | 0.00 | 0.00% | 0.00 | 0.00 |
 | Embedding _(32)_ | 0.00% | 0.00 | 0.00% | 0.00 | 0.00 |
 
+Each measurement is taken step the last step using a smoothing coefficient of _0.9_.
+
 ## Baseline
 
 A neural network trained with only the five basic features, that I would consider the minimum necessary to do any predictions, and can therefore serve as a baseline to determine if adding any feature or layer is actually useful.
@@ -19,6 +21,20 @@ A neural network trained with only the five basic features, that I would conside
 3. If each vertex contains a stone that belongs to the current player.
 4. If each vertex contains a stone that belongs to the opponent.
 5. If each vertex does not contain a stone.
+
+### Experimental results
+
+Results are pretty bad, they should be better than this. The regularization might be the cause since we are running with a fairly high regularization coefficient `r = 8e-4`, but this is in-line with what AlphaZero used per element:
+
+```
+19 * (3 * 3 * 256 * 256) * 1e-4 = c
+=> c = 1120.6656
+
+9 * (3 * 3 * 128 * 128) * r = 1120.6656
+=> r = 8.444444e-04
+```
+
+I am doubtful about running for more iterations, but it might be desirable to lower the learning rate.
 
 ## Pattern embedding
 
@@ -30,6 +46,10 @@ Instead of representing each vertex as a binary pattern we can use an embedding 
 
 How wide the embedding should be is an open question, I suggest we run several experiments to determine which gives the best accuracy.
 
+### Experimental results
+
+It is unclear why the embedding results in so much lower of an L2 loss, which is probably the main cause for the lack of any significant improvement in accuracy.
+
 ## Liberty embedding
 
 Another important feature to include is the number of liberties each group has, this is very useful because it acts as a boost to the peripheral vision of the neural network, allowing it to see wider than it _should_. A natural way of including the liberty count is as an embedding:
@@ -39,6 +59,10 @@ Another important feature to include is the number of liberties each group has, 
 3. Embedding for the 3×3 pattern around each vertex (normalized for the current player)
 4. Embedding for the number of liberties of each vertex (for the current player)
 5. Embedding for the number of liberties of each vertex (for the opponent)
+
+### Experimental results
+
+TODO
 
 ## Ko
 
@@ -50,8 +74,16 @@ The network can already handle ko to some extend, but a quick and dirty _fix_ fo
 4. Embedding for the number of liberties of each vertex (for the current player)
 5. Embedding for the number of liberties of each vertex (for the opponent)
 6. If any move violates the super-ko rule
-7. If playing a stone at each vertex violates the super-ko rule
+7. If playing at each vertex would violate the super-ko rule.
+
+### Experimental results
+
+TODO
 
 ## Ladders
+
+TODO
+
+### Experimental results
 
 TODO
