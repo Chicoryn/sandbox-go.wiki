@@ -1,6 +1,6 @@
 # Summary
 
-| Network Name | Value Accuracy (%) | Value Loss | Policy Accuracy (%) | Policy Loss | L2 Loss |
+| Network Name | Value (%) | Value Loss | Policy (%) | Policy Loss | L2 Loss |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Baseline | 53.98% | 0.99 | 26.33% | 3.06 | 798.30 |
 | Embedding _(1)_ | 0.00% | 0.00 | 0.00% | 0.00 | 0.00 |
