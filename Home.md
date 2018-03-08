@@ -46,7 +46,9 @@ How wide the embedding should be is an open question, I suggest we run several e
 
 ### Experimental results
 
-It is unclear why the embedding results in so much lower of an L2 loss, which is probably the main cause for the lack of any significant improvement in accuracy.
+It is unclear why the embedding results in so much lower of an L2 loss, which is probably the main cause for the lack of any significant improvement in accuracy. That said, as the number of embedding elements increase we start getting interesting results where we approaching 60% value accuracy (which is much more important than policy accuracy).
+
+The sweet spot at the moment seems to be between 32 and 64 embeddings, so maybe 48 in practice?
 
 ## Liberty embedding
 
