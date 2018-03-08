@@ -3,11 +3,12 @@
 | Network Name | Value (%) | Value Loss | Policy (%) | Policy Loss | L2 Loss |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Baseline | 53.98% | 0.99 | 26.33% | 3.06 | 798.30 |
-| Embedding _(8)_ | 53.91% | 0.99 | 32.56% | 2.86 | 620.80 |
-| Embedding _(16)_ | 0.00% | 0.00 | 0.00% | 0.00 | 0.00 |
-| Embedding _(32)_ | 0.00% | 0.00 | 0.00% | 0.00 | 0.00 |
+| Pattern Embedding _(8)_ | 53.91% | 0.99 | 32.56% | 2.86 | 620.80 |
+| Pattern Embedding _(16)_ | 56.28% | 1.00 | 33.85% | 2.88 | 615.30 |
+| Pattern Embedding _(32)_ | 57.55% | 0.97 | 30.80% | 2.83 | 628.10 |
+| Pattern Embedding _(64)_ | 00.00% | 0.00 | 00.00% | 0.00 | 000.00 |
 
-Each measurement is taken step the last step using a smoothing coefficient of _0.9_.
+Each measurement is taken from the last step using a smoothing coefficient of _0.9_.
 
 ## Baseline
 
