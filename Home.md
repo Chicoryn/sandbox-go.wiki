@@ -6,7 +6,7 @@
 | Pattern Embedding _(8)_ | 53.91% | 0.99 | 32.56% | 2.86 | 620.80 |
 | Pattern Embedding _(16)_ | 56.28% | 1.00 | 33.85% | 2.88 | 615.30 |
 | Pattern Embedding _(32)_ | 57.55% | 0.97 | 30.80% | 2.83 | 628.10 |
-| Pattern Embedding _(64)_ | 00.00% | 0.00 | 00.00% | 0.00 | 000.00 |
+| Pattern Embedding _(64)_ | 57.28% | 0.96 | 29.71% | 2.87 | 634.10 |
 
 Each measurement is taken from the last step using a smoothing coefficient of _0.9_.
 
@@ -48,7 +48,7 @@ How wide the embedding should be is an open question, I suggest we run several e
 
 It is unclear why the embedding results in so much lower of an L2 loss, which is probably the main cause for the lack of any significant improvement in accuracy. That said, as the number of embedding elements increase we start getting interesting results where we approaching 60% value accuracy (which is much more important than policy accuracy).
 
-The sweet spot at the moment seems to be between 32 and 64 embeddings, so maybe 48 in practice?
+The sweet spot at the moment seems to be 32 embedding, which leaves plenty of room for other features we want to add.
 
 ## Liberty embedding
 
