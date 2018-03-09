@@ -2,13 +2,13 @@
 
 | Network Name | Value (%) | Value Loss | Policy (%) | Policy Loss | L2 Loss |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Baseline | 53.98% | 0.99 | 26.33% | 3.06 | 798.30 |
-| Pattern Embedding _(8)_ | 53.91% | 0.99 | 32.56% | 2.86 | 620.80 |
-| Pattern Embedding _(16)_ | 56.28% | 1.00 | 33.85% | 2.88 | 615.30 |
-| Pattern Embedding _(32)_ | 57.55% | 0.97 | 30.80% | 2.83 | 628.10 |
-| Pattern Embedding _(64)_ | 57.28% | 0.96 | 29.71% | 2.87 | 634.10 |
-| Liberty Embedding _(16)_ | 00.00% | 0.00 | 00.00% | 0.00 | 000.00 |
-| Liberty Embedding _(32)_ | 00.00% | 0.00 | 00.00% | 0.00 | 000.00 |
+| Baseline | 53.98% | 0.99 | 26.33% | 3.06 | 798.3 |
+| Pattern Embedding _(8)_ | 53.91% | 0.99 | 32.56% | 2.86 | 620.8 |
+| Pattern Embedding _(16)_ | 56.28% | 1.00 | 33.85% | 2.88 | 615.3 |
+| Pattern Embedding _(32)_ | 57.55% | 0.97 | 30.80% | 2.83 | 628.1 |
+| Pattern Embedding _(64)_ | 57.28% | 0.96 | 29.71% | 2.87 | 634.1 |
+| Liberty Embedding _(8)_ | 56.84% | 0.98 | 32.80% | 2.80 | 664.3 |
+| Liberty Embedding _(16)_ | 52.40% | 1.00 | 28.44% | 2.92 | 646.5 |
 
 Each measurement is taken from the last step using a smoothing coefficient of _0.9_.
 
@@ -64,7 +64,12 @@ Another important feature to include is the number of liberties each group has, 
 
 ### Experimental results
 
-TODO
+The results when including liberties are worse than without. This is weird since at worse they should be the same as the _pattern (32)_ variance since it can choose to ignore the liberty features. Some potential reasons as for why it is worse:
+
+* ~~~There is some bug in the liberty code, in which case it makes sense it does not work.~~~
+* The liberties does not contribute any useful information that the pattern does not already contain.
+
+The second reason is a bit alarming since there is only so much information you can extract from a 3×3 pattern, mostly whether a stone is in atari, so that would suggest the liberties are severely underutilized.
 
 ## Ko
 
