@@ -3,12 +3,14 @@
 | Network Name | Value (%) | Value Loss | Policy (%) | Policy Loss | L2 Loss |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Baseline | 53.98% | 0.99 | 26.33% | 3.06 | 798.3 |
-| Pattern Embedding _(8)_ | 53.91% | 0.99 | 32.56% | 2.86 | 620.8 |
-| Pattern Embedding _(16)_ | 56.28% | 1.00 | 33.85% | 2.88 | 615.3 |
-| Pattern Embedding _(32)_ | 57.55% | 0.97 | 30.80% | 2.83 | 628.1 |
-| Pattern Embedding _(64)_ | 57.28% | 0.96 | 29.71% | 2.87 | 634.1 |
-| Liberty Embedding _(8)_ | 56.84% | 0.98 | 32.80% | 2.80 | 664.3 |
-| Liberty Embedding _(16)_ | 52.40% | 1.00 | 28.44% | 2.92 | 646.5 |
+| P08B032 | 53.91% | 0.99 | 32.56% | 2.86 | 620.8 |
+| P16B032 | 56.28% | 1.00 | 33.85% | 2.88 | 615.3 |
+| P32B032 | 57.55% | 0.97 | 30.80% | 2.83 | 628.1 |
+| P32B256 | 62.47% | 0.89 | 37.62% | 2.47 | 483.2 |
+| P64B032 | 57.28% | 0.96 | 29.71% | 2.87 | 634.1 |
+| P64B256 | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
+| P32L08B032 | 56.84% | 0.98 | 32.80% | 2.80 | 664.3 |
+| P32L16B032 | 52.40% | 1.00 | 28.44% | 2.92 | 646.5 |
 
 Each measurement is taken from the last step using a smoothing coefficient of _0.9_.
 
@@ -36,7 +38,7 @@ Results are pretty bad, they should be better than this. The regularization migh
 
 I am doubtful about running for more iterations, but it might be desirable to lower the learning rate.
 
-## Pattern embedding
+## Pattern embedding (P)
 
 Instead of representing each vertex as a binary pattern we can use an embedding to represent the pattern around each vertex, this will allow the neural network to learn its own features:
 
@@ -52,7 +54,7 @@ It is unclear why the embedding results in so much lower of an L2 loss, which is
 
 The sweet spot at the moment seems to be 32 embedding, which leaves plenty of room for other features we want to add.
 
-## Liberty embedding
+## Liberty embedding (L)
 
 Another important feature to include is the number of liberties each group has, this is very useful because it acts as a boost to the peripheral vision of the neural network, allowing it to see wider than it _should_. A natural way of including the liberty count is as an embedding:
 
@@ -70,6 +72,17 @@ The results when including liberties are worse than without. This is weird since
 * The liberties does not contribute any useful information that the pattern does not already contain.
 
 The second reason is a bit alarming since there is only so much information you can extract from a 3×3 pattern, mostly whether a stone is in atari, so that would suggest the liberties are severely underutilized.
+
+# Batch size (B)
+
+The training batch size is a very important hyper parameter that generally act as a sort of step boost. The theoretically ideal batch size is one, but you will need to compensate with a lot lower training rate and more t
+training step to converge.
+
+If during these experiments no batch size is mentioned then a batch size of 32 has been used that experiment.
+
+## Experimental results
+
+Increasing the batch size from 32 to 256 results in much better results that are fairly close to what I have historically achieved when training neural network to predict go moves. The training is also more stable, as one would expect due to all of the averaging of gradients.
 
 ## Ko
 
