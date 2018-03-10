@@ -74,6 +74,16 @@ The results when including liberties are worse than without. This is weird since
 
 The second reason is a bit alarming since there is only so much information you can extract from a 3×3 pattern, mostly whether a stone is in atari, so that would suggest the liberties are severely underutilized.
 
+## Liberty binary features (I)
+
+Since realistically we do not really care about a groups liberty count beyond about eight (with some exceptions), and an embedding of only eight values is pretty silly as the first convolutional layer can just do the embedding internally. There is also some question about the _true_ number of liberties a group has since the current liberty count only counts strongly connected groups, which is not entirely correct.
+
+This is in response to embedded liberties seemingly not working or helping.
+
+## Experimental results
+
+TODO
+
 ## Batch size (B)
 
 The training batch size is a very important hyper parameter that generally act as a sort of step boost. The theoretically ideal batch size is one, but you will need to compensate with a lot lower training rate and more t
