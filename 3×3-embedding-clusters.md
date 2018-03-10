@@ -1,5 +1,3 @@
-# Embedding Analysis
-
 This is an analysis of the clusters that can be observed from the embeddings a 3×3 pattern centered on each vertex. A total of seven clearly distinct clusters can be identified using the t-SNE utility that is built in to Tensorboard.
 
 Of the seven total cluster the first two are by far the largest, covering more than 50% of the point that seems to be part of a cluster. The remaining five clusters and small, and then there are a bunch of just random vectors spread out all of the place, maybe patterns without sufficient data to converge with another group.
