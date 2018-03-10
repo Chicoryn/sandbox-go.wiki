@@ -8,6 +8,7 @@
 | `P16B032` | 56.28% | 1.00 | 33.85% | 2.88 | 615.3 |
 | `P32B032` | 57.55% | 0.97 | 30.80% | 2.83 | 628.1 |
 | `P32B256` | 62.47% | 0.89 | 37.62% | 2.47 | 483.2 |
+| `P32B256-X` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
 | `P64B032` | 57.28% | 0.96 | 29.71% | 2.87 | 634.1 |
 | `P64B256` | 60.73% | 0.90 | 38.40% | 2.40 | 485.0 |
 | `P32L08B032` | 56.84% | 0.98 | 32.80% | 2.80 | 664.3 |
@@ -82,6 +83,19 @@ Since realistically we do not really care about a groups liberty count beyond ab
 This is in response to embedded liberties seemingly not working or helping.
 
 ## Experimental results
+
+TODO
+
+## Double policy head
+
+It has been observed in several studies that one can improve the performance of a neural networks by forcing it to make additional predictions that requires the network to under what you think are key concepts. In Go one can consider several such features that a human intuitively makes as they consider the next move:
+
+1. What will be the opponents response to this move?
+1. What is the status of each stone (dead / alive)?
+
+Unfortunately because our game records are stored as SGF files we do not have direct access to these features, but we can implement (1).
+
+### Experimental results
 
 TODO
 
