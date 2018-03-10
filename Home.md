@@ -73,14 +73,14 @@ The results when including liberties are worse than without. This is weird since
 
 The second reason is a bit alarming since there is only so much information you can extract from a 3×3 pattern, mostly whether a stone is in atari, so that would suggest the liberties are severely underutilized.
 
-# Batch size (B)
+## Batch size (B)
 
 The training batch size is a very important hyper parameter that generally act as a sort of step boost. The theoretically ideal batch size is one, but you will need to compensate with a lot lower training rate and more t
 training step to converge.
 
 If during these experiments no batch size is mentioned then a batch size of 32 has been used that experiment.
 
-## Experimental results
+### Experimental results
 
 Increasing the batch size from 32 to 256 results in much better results that are fairly close to what I have historically achieved when training neural network to predict go moves. The training is also more stable, as one would expect due to all of the averaging of gradients.
 
