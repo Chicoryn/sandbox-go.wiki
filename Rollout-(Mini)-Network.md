@@ -30,3 +30,11 @@ The input features `I` is a `3×3×2` matrix where each slice `I[i,j,:]` is an e
 3. A feed-forward layer whose weights has shape `18×10`, resulting in `O` with the shape `49×10`
 4. Each tile from `O` is re-positioned on the board and with the last `pass` element being minimum of all tiles. Any duplicate tile elements are averaged.
 5. The entire full board is normalized (using a softmax) to determine the probability that each move should be played.
+
+## Experimental results
+
+A completely random policy would give an accuracy of about _2.8e-3_. I would not expect such a tiny network to give a much better result, but the embedding by itself should provide a fairly large boost.
+
+The trained policy has about a 6.5% accuracy, a top 3 accuracy of 15.6%, and a top 5 accuracy of 21.7%, this is pretty good considering the size of the network and should be enough for a playout network whose main purpose is determining what stones are dead and alive.
+
+![](https://i.imgur.com/f2XVMIa.png)
