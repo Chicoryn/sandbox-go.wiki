@@ -84,7 +84,7 @@ This is in response to embedded liberties seemingly not working or helping.
 
 ## Experimental results
 
-TODO
+This is also worse than without them. Very confusing.
 
 ## Double policy head
 
