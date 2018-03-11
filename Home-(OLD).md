@@ -1,5 +1,7 @@
 # Summary
 
+**These measurements were done with batch normalization with the wrong channel axis, so results are questionable.**
+
 | Network Name | Value (%) | Value Loss | Policy (%) | Policy Loss | L2 Loss |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | dream-go | 64.11% | 0.86 | 59.52% | 1.41 | 558.3 |
