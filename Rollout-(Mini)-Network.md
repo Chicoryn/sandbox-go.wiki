@@ -35,6 +35,6 @@ The input features `I` is a `3×3×2` matrix where each slice `I[i,j,:]` is an e
 
 A completely random policy would give an accuracy of about _2.8e-3_. I would not expect such a tiny network to give a much better result, but the embedding by itself should provide a fairly large boost.
 
-The trained policy has about a 7.0% accuracy, a top 3 accuracy of 16.7%, and a top 5 accuracy of 23.7%, this is pretty good considering the size of the network and should be enough for a playout network whose main purpose is determining what stones are dead and alive:
+The trained policy has about a 6.4% accuracy, a top 3 accuracy of 15.6%, and a top 5 accuracy of 22.5%, this is pretty good considering the size of the network and should be enough for a playout network whose main purpose is determining what stones are dead and alive:
 
-![Tensorboard](https://i.imgur.com/TmLVxF2.png)
+![Tensorboard](https://i.imgur.com/R200yZx.png)
