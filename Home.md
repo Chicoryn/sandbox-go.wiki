@@ -28,6 +28,16 @@ A neural network trained with a embedding for the 3×3 pattern surrounding each 
 2. If the current player is white.
 3. Embedding of the 3×3 pattern for each vertex.
 
+### Initialization
+
+It is possible to initialize the embeddings randomly, but that is a bit unnecessary since that would prolong the training for quite a bit if it has to determine the value for another _725,280_ parameters (for comparison the residual blocks has a total of _1,316,736_ parameters). We can speed this up by providing reasonable initial values for each component of the embedding:
+
+1. If each vertex contains a stone that belongs to the current player.
+2. If each vertex contains a stone that belongs to the opponent.
+3. If each vertex does not contain a stone.
+
+These components are the same as in the `baseline` branch, but the optimizer can unlearn them if they are not useful. The remaining features are initialized to a random value from the [gamma distribution](https://en.wikipedia.org/wiki/Gamma_distribution). An alternative would be to set the remaining elements to zero but that raises issues when it comes to learning rate.
+
 ## Liberty Count
 
 The number of liberties is a very important feature to humans playing the game. So it would make sense to include it, whether it should be an embedding is questionable but lets try it:
