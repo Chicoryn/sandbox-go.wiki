@@ -8,7 +8,7 @@
 | `p32l16` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
 | `p64` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
 
-Each measurement is taken from the last step using a smoothing coefficient of _0.9_, and batch size of _256_.
+Each measurement is taken from the last step using a smoothing coefficient of _0.9_, and batch size of _512_.
 
 ## Baseline
 
