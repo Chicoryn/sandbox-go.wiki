@@ -1,15 +1,21 @@
 | Network Name | Value (%) | Value Loss | Policy (%) | Policy Loss | L2 Loss |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `dream-go` | 64.11% | 0.86 | 59.52% | 1.41 | 558.3 |
-| `baseline` `ff7fd8f` | 69.58% | 0.76 | 29.46% | 2.75 | 331.7 |
-| `liberty` `f96052c` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
+| `baseline` `ff7fd8f` | 68.07% | 0.77 | 27.15% | 2.80 | 174.8 |
+| `liberty` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
 | `p16` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
-| `p32` `700e070` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
+| `p32` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
 | `p32l08` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
 | `p32l16` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
 | `p64` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
 
-Each measurement is taken from the last step using a smoothing coefficient of _0.9_, and batch size of _512_.
+Each measurement is taken from the last step using a smoothing coefficient of _0.9_, and batch size of _512_. The _L2 Loss_ is only computed based on the residual blocks, the value and policy head are not included.
+
+Getting the training to be stable has proven difficult, the main issue seems to lie in initialization as about two out of three times it works fine. But when it does not the _L2 Loss_ tends to go to zero, i.e. it sets all weights to zero. It is unclear why this happens, but so far the following migrations seems to help:
+
+* Decreasing the initial learning rate from 0.1 to 0.01.
+* [Glorot](http://jmlr.org/proceedings/papers/v9/glorot10a/glorot10a.pdf) and [layer-sequential unit-variance (LSUV)](https://arxiv.org/abs/1511.06422) initialization of the convolution layers.
+* Orthogonal initialization of the linear layers.
 
 ## Baseline
 
