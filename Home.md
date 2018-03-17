@@ -14,7 +14,7 @@ Each measurement is taken from the last step using a smoothing coefficient of _0
 Getting the training to be stable has proven difficult, the main issue seems to lie in initialization as before the following adjustments about two out of three times the _Value Head_ collapsed into always predicting zero and very rarely even the policy head would collapse:
 
 * Decreasing the initial learning rate from 0.1 to 0.01.
-* [Glorot](http://jmlr.org/proceedings/papers/v9/glorot10a/glorot10a.pdf) and [layer-sequential unit-variance (LSUV)](https://arxiv.org/abs/1511.06422) initialization of the convolution layers.
+* Orthogonal and [layer-sequential unit-variance (LSUV)](https://arxiv.org/abs/1511.06422) initialization of the convolution layers.
 * Orthogonal uniform initialization of the linear layers.
 * [Clipping the gradients by the global norm](https://arxiv.org/abs/1211.5063).
 
