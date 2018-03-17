@@ -2,12 +2,10 @@
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `dream-go` | 64.11% | 0.86 | 59.52% | 1.41 | 558.3 |
 | `baseline` `0ff3258` | 68.07% | 0.77 | 27.15% | 2.80 | 174.8 |
+| `relu6` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
 | `liberty` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
+| `p08` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
 | `p16` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
-| `p32` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
-| `p32l08` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
-| `p32l16` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
-| `p64` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
 
 Each measurement is taken from the last step using a smoothing coefficient of _0.9_, and batch size of _512_. The _L2 Loss_ is only computed based on the residual blocks and the upsampling layer, the value and policy head are not included.
 
