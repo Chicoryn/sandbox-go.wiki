@@ -17,6 +17,7 @@ Getting the training to be stable has proven difficult, the main issue seems to 
 * Orthogonal and [layer-sequential unit-variance (LSUV)](https://arxiv.org/abs/1511.06422) initialization of the convolution layers.
 * Orthogonal uniform initialization of the linear layers.
 * [Clipping the gradients by the global norm](https://arxiv.org/abs/1211.5063).
+* [Re-scale each residual block](https://arxiv.org/abs/1702.08591) by `1 / sqrt(L)`
 
 ## Baseline
 
