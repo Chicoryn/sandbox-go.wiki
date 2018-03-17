@@ -16,6 +16,7 @@ Getting the training to be stable has proven difficult, the main issue seems to 
 * Decreasing the initial learning rate from 0.1 to 0.01.
 * [Glorot](http://jmlr.org/proceedings/papers/v9/glorot10a/glorot10a.pdf) and [layer-sequential unit-variance (LSUV)](https://arxiv.org/abs/1511.06422) initialization of the convolution layers.
 * Orthogonal uniform initialization of the linear layers.
+* [Clipping the gradients by the global norm](https://arxiv.org/abs/1211.5063).
 
 ## Baseline
 
