@@ -9,13 +9,13 @@
 | `p32l16` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
 | `p64` | 00.00% | 0.00 | 00.00% | 0.00 | 000.0 |
 
-Each measurement is taken from the last step using a smoothing coefficient of _0.9_, and batch size of _512_. The _L2 Loss_ is only computed based on the residual blocks, the value and policy head are not included.
+Each measurement is taken from the last step using a smoothing coefficient of _0.9_, and batch size of _512_. The _L2 Loss_ is only computed based on the residual blocks and the upsampling layer, the value and policy head are not included.
 
-Getting the training to be stable has proven difficult, the main issue seems to lie in initialization as about two out of three times it works fine. But when it does not the _L2 Loss_ tends to go to zero, i.e. it sets all weights to zero. It is unclear why this happens, but so far the following migrations seems to help:
+Getting the training to be stable has proven difficult, the main issue seems to lie in initialization as before the following adjustments about two out of three times the _Value Head_ collapsed into always predicting zero and very rarely even the policy head would collapse:
 
 * Decreasing the initial learning rate from 0.1 to 0.01.
 * [Glorot](http://jmlr.org/proceedings/papers/v9/glorot10a/glorot10a.pdf) and [layer-sequential unit-variance (LSUV)](https://arxiv.org/abs/1511.06422) initialization of the convolution layers.
-* Orthogonal initialization of the linear layers.
+* Orthogonal uniform initialization of the linear layers.
 
 ## Baseline
 
